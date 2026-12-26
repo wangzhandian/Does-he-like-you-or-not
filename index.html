@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>测一测｜你心里的那个他，到底喜不喜欢你</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --rose:#e98aab;
+    --rose-deep:#cf6d96;
+    --lav:#a48ad6;
+    --lav-deep:#8f72c8;
+    --ink:#4f3e4b;
+    --ink-soft:#8d7789;
+    --line:rgba(221,182,205,.55);
+    --glass:rgba(255,255,255,.70);
+  }
+  html,body{min-height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    background:#fbf3f8;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:-25%;
+    z-index:0;
+    pointer-events:none;
+    background:
+      radial-gradient(34% 30% at 16% 10%, rgba(255,190,216,.72), transparent 70%),
+      radial-gradient(40% 34% at 84% 16%, rgba(208,190,246,.66), transparent 72%),
+      radial-gradient(44% 38% at 52% 96%, rgba(255,212,232,.62), transparent 74%);
+    filter:blur(8px);
+    animation:bgFlow 24s ease-in-out infinite alternate;
+  }
+  @keyframes bgFlow{
+    0%{transform:translate3d(0,0,0) scale(1)}
+    100%{transform:translate3d(-3%,2%,0) scale(1.08) rotate(2deg)}
+  }
+
+  .app{position:relative;z-index:1}
+
+  /* ---------- 页面容器 ---------- */
+  .page{
+    display:none;
+    position:relative;
+    width:100%;
+    max-width:520px;
+    margin:0 auto;
+    min-height:100vh;
+    min-height:100dvh;
+  }
+  .page.active{display:flex;flex-direction:column;animation:pageIn .5s ease both}
+  @keyframes pageIn{from{opacity:0}to{opacity:1}}
+
+  /* ---------- 首页 ---------- */
+  .home-decor{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+  .home{
+    position:relative;z-index:1;
+    flex:1;display:flex;align-items:center;justify-content:center;
+    padding:34px 18px 26px;
+  }
+  .home-card{
+    width:100%;max-width:430px;
+    padding:38px 24px 22px;
+    border-radius:32px;
+    background:linear-gradient(165deg,rgba(255,255,255,.88),rgba(255,247,251,.66));
+    border:1px solid rgba(255,255,255,.9);
+    box-shadow:0 26px 70px rgba(196,140,178,.20), inset 0 1px 0 rgba(255,255,255,.9);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    text-align:center;
+    transition:transform .42s cubic-bezier(.34,1.2,.64,1), opacity .42s ease;
+  }
+  .page.opening .home-card{transform:scale(.94);opacity:0}
+
+  .mail-wrap{display:flex;justify-content:center;margin-bottom:24px}
+  .mail{
+    position:relative;
+    width:98px;height:98px;
+    display:grid;place-items:center;
+    font-size:46px;line-height:1;
+    border-radius:32px;
+    background:linear-gradient(150deg,#ffffff,#ffe9f3);
+    box-shadow:0 18px 40px rgba(213,139,176,.30), inset 0 0 0 1px rgba(255,255,255,.95);
+    animation:breathe 3.8s ease-in-out infinite;
+    transition:transform .4s cubic-bezier(.34,1.3,.64,1);
+  }
+  .mail::before{
+    content:"";
+    position:absolute;inset:-14px;
+    border-radius:44px;
+    background:radial-gradient(circle,rgba(255,176,210,.55),rgba(206,180,246,.25) 55%,transparent 72%);
+    filter:blur(12px);
+    z-index:-1;
+    animation:halo 4.2s ease-in-out infinite;
+  }
+  @keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-9px) scale(1.03)}}
+  @keyframes halo{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.9;transform:scale(1.06)}}
+  .page.opening .mail{animation:none;transform:scale(1.45) rotate(-7deg)}
+
+  .home-title{
+    font-size:26px;
+    line-height:1.5;
+    font-weight:800;
+    letter-spacing:.01em;
+    background:linear-gradient(105deg,#cd6a94 8%,#b174b8 52%,#8d70c6 96%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .home-sub{
+    margin-top:14px;
+    font-size:14px;
+    line-height:1.7;
+    color:var(--ink-soft);
+    letter-spacing:.02em;
+  }
+  .tags{
+    display:flex;flex-wrap:wrap;gap:9px;justify-content:center;
+    margin:24px 0 28px;
+  }
+  .tag{
+    padding:7px 15px;
+    font-size:12.5px;
+    color:#a06d8f;
+    border-radius:999px;
+    background:rgba(255,255,255,.66);
+    border:1px solid rgba(226,180,206,.55);
+    backdrop-filter:blur(6px);
+    transition:transform .28s ease, box-shadow .28s ease, background .28s ease, color .28s ease;
+  }
+  .tag:hover{
+    transform:translateY(-3px);
+    background:rgba(255,255,255,.96);
+    color:#bb5580;
+    box-shadow:0 10px 22px rgba(214,150,185,.28);
+  }
+
+  .btn-primary{
+    width:100%;
+    padding:16px 0;
+    border:none;
+    border-radius:999px;
+    font-family:inherit;
+    font-size:17px;
+    font-weight:700;
+    letter-spacing:.04em;
+    color:#fff;
+    cursor:pointer;
+    background:linear-gradient(115deg,#f094b4,#cf9adf 52%,#a689d8);
+    box-shadow:0 16px 34px rgba(201,140,182,.40);
+    transition:transform .25s ease, box-shadow .25s ease, opacity .25s ease;
+  }
+  .btn-primary:active{transform:scale(.975)}
+  .btn-primary:disabled{
+    cursor:not-allowed;
+    opacity:.5;
+    background:linear-gradient(115deg,#e7d3dd,#d8cfe6);
+    box-shadow:none;
+  }
+  .home-note{
+    margin-top:18px;
+    font-size:11.5px;
+    color:rgba(120,98,116,.62);
+    letter-spacing:.02em;
+  }
+
+  .fade-up{animation:fadeUp .85s cubic-bezier(.22,.68,.34,1) backwards}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+  .d1{animation-delay:.06s}.d2{animation-delay:.2s}.d3{animation-delay:.34s}
+  .d4{animation-delay:.48s}.d5{animation-delay:.6s}
+
+  /* ---------- 漂流装饰 ---------- */
+  .deco{
+    position:absolute;
+    pointer-events:auto;
+    transition:transform .35s cubic-bezier(.34,1.4,.64,1);
+    will-change:transform;
+    line-height:1;
+  }
+  .deco-in{
+    display:block;
+    animation-name:twinkle;
+    animation-iteration-count:infinite;
+    animation-timing-function:ease-in-out;
+    filter:drop-shadow(0 0 4px rgba(255,190,220,.35));
+  }
+  .deco.petal .deco-in{animation-name:sway}
+  .deco:hover{transform:scale(1.4);z-index:6}
+  .deco:hover .deco-in{animation-duration:1.05s}
+  @keyframes twinkle{
+    0%,100%{opacity:.3;transform:translateY(0) scale(.9)}
+    50%{opacity:.92;transform:translateY(-7px) scale(1.12)}
+  }
+  @keyframes sway{
+    0%,100%{opacity:.4;transform:translate(0,0) rotate(-8deg)}
+    50%{opacity:.8;transform:translate(6px,-10px) rotate(10deg)}
+  }
+
+  /* ---------- 答题页 ---------- */
+  .quiz{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    padding:calc(30px + env(safe-area-inset-top)) 18px 30px;
+  }
+  .quiz-head{margin-bottom:20px}
+  .progress-track{
+    height:7px;
+    border-radius:999px;
+    background:rgba(255,255,255,.65);
+    box-shadow:inset 0 1px 3px rgba(180,140,170,.12);
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;
+    width:0;
+    border-radius:999px;
+    background:linear-gradient(90deg,#f3a3c0,#c99be4,#a88bd8);
+    box-shadow:0 0 12px rgba(226,150,196,.55);
+    transition:width .45s cubic-bezier(.22,.68,.34,1);
+  }
+  .quiz-meta{
+    display:flex;justify-content:space-between;
+    margin-top:9px;
+    font-size:12px;
+    color:var(--ink-soft);
+    letter-spacing:.05em;
+  }
+  .q-card{
+    background:var(--glass);
+    border:1px solid var(--line);
+    border-radius:26px;
+    padding:24px 18px 14px;
+    box-shadow:0 18px 46px rgba(198,146,184,.15), inset 0 1px 0 rgba(255,255,255,.9);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+  }
+  .q-card.swap{animation:qIn .42s cubic-bezier(.22,.68,.34,1) both}
+  @keyframes qIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
+  .q-title{
+    font-size:18px;
+    line-height:1.6;
+    font-weight:700;
+    color:#533f50;
+    margin-bottom:20px;
+    letter-spacing:.01em;
+  }
+  .option{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    width:100%;
+    padding:14px 15px;
+    margin-bottom:11px;
+    text-align:left;
+    border-radius:17px;
+    border:1px solid rgba(224,186,208,.6);
+    background:rgba(255,255,255,.68);
+    font-family:inherit;
+    font-size:14.5px;
+    line-height:1.55;
+    color:#5d4b58;
+    cursor:pointer;
+    transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease, background .22s ease, color .22s ease;
+  }
+  .option:last-child{margin-bottom:0}
+  .option:hover{
+    transform:translateY(-2px);
+    border-color:rgba(214,146,184,.8);
+    background:rgba(255,255,255,.92);
+    box-shadow:0 10px 24px rgba(206,150,184,.20);
+  }
+  .dot{
+    flex:none;
+    width:17px;height:17px;
+    margin-top:3px;
+    border-radius:50%;
+    border:1.6px solid rgba(201,150,180,.75);
+    background:rgba(255,255,255,.7);
+    position:relative;
+    transition:border-color .2s, background .2s;
+  }
+  .dot::after{
+    content:"";
+    position:absolute;
+    inset:3px;
+    border-radius:50%;
+    background:#fff;
+    transform:scale(0);
+    transition:transform .22s cubic-bezier(.34,1.5,.64,1);
+  }
+  .option.sel{
+    background:linear-gradient(118deg,rgba(255,235,244,.96),rgba(241,232,253,.96));
+    border-color:#de9dbc;
+    box-shadow:0 12px 26px rgba(215,150,188,.26);
+    color:#6a3f57;
+  }
+  .option.sel .dot{background:linear-gradient(135deg,#ef94b3,#b58bdb);border-color:transparent}
+  .option.sel .dot::after{transform:scale(1)}
+
+  .quiz-actions{
+    display:flex;
+    gap:12px;
+    margin-top:auto;
+    padding-top:24px;
+  }
+  .btn-ghost{
+    flex:0 0 38%;
+    padding:15px 0;
+    border-radius:999px;
+    border:1px solid rgba(216,178,205,.72);
+    background:rgba(255,255,255,.72);
+    font-family:inherit;
+    font-size:14.5px;
+    color:#9a7191;
+    cursor:pointer;
+    transition:transform .2s, background .2s, box-shadow .2s;
+  }
+  .btn-ghost:hover{background:#fff;box-shadow:0 8px 18px rgba(206,160,190,.2)}
+  .btn-ghost:active{transform:scale(.97)}
+  .quiz-actions .btn-primary{flex:1;font-size:16px}
+
+  /* ---------- 结果页 ---------- */
+  .result-decor{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+  .result{
+    position:relative;
+    z-index:1;
+    flex:1;
+    width:100%;
+    padding:34px 18px 104px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+  .r-avatar-wrap{position:relative;margin-bottom:18px}
+  .r-avatar{
+    width:82px;height:82px;
+    display:grid;place-items:center;
+    font-size:40px;line-height:1;
+    border-radius:27px;
+    background:linear-gradient(150deg,#ffffff,#ffeaf3);
+    box-shadow:0 18px 36px rgba(213,140,178,.28), inset 0 0 0 1px rgba(255,255,255,.95);
+  }
+  #pageResult.active .r-avatar{
+    animation:bounceIn .85s cubic-bezier(.34,1.56,.64,1) both, glowPulse 3.6s ease-in-out 1.1s infinite;
+  }
+  @keyframes bounceIn{
+    0%{opacity:0;transform:translateY(-18px) scale(.6)}
+    55%{opacity:1;transform:translateY(4px) scale(1.06)}
+    100%{transform:translateY(0) scale(1)}
+  }
+  @keyframes glowPulse{
+    0%,100%{box-shadow:0 18px 36px rgba(213,140,178,.28), 0 0 0 0 rgba(240,170,205,.42)}
+    50%{box-shadow:0 18px 36px rgba(213,140,178,.28), 0 0 34px 8px rgba(240,170,205,.28)}
+  }
+  .r-title{
+    font-size:27px;
+    font-weight:800;
+    letter-spacing:.06em;
+    background:linear-gradient(105deg,#cb6b93,#b174b8 55%,#8f71c7);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    text-align:center;
+  }
+  .r-sub{
+    margin-top:9px;
+    font-size:13.5px;
+    color:var(--ink-soft);
+    letter-spacing:.03em;
+    text-align:center;
+  }
+  .score-card{
+    width:100%;
+    margin-top:22px;
+    display:flex;
+    align-items:center;
+    gap:18px;
+    padding:18px 20px;
+    border-radius:24px;
+    background:var(--glass);
+    border:1px solid var(--line);
+    box-shadow:0 16px 40px rgba(198,146,184,.15);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+  }
+  .ring-wrap{position:relative;width:104px;height:104px;flex:none}
+  .ring-wrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .ring-bg{fill:none;stroke:rgba(216,186,214,.38);stroke-width:8}
+  .ring-fg{
+    fill:none;
+    stroke:url(#ringGrad);
+    stroke-width:8;
+    stroke-linecap:round;
+    stroke-dasharray:326.7;
+    stroke-dashoffset:326.7;
+    transition:stroke-dashoffset 1.15s cubic-bezier(.22,.68,.34,1);
+    filter:drop-shadow(0 0 5px rgba(231,150,190,.45));
+  }
+  .ring-center{
+    position:absolute;inset:0;
+    display:flex;
+    align-items:baseline;
+    justify-content:center;
+    padding-top:38px;
+  }
+  .ring-center span{font-size:29px;font-weight:800;color:#b8678f;letter-spacing:-.01em}
+  .ring-center em{font-size:11px;font-style:normal;color:var(--ink-soft);margin-left:2px}
+  .score-info{flex:1;min-width:0}
+  .score-label{font-size:11.5px;letter-spacing:.16em;color:#b78ea8}
+  .score-tier{
+    margin-top:8px;
+    font-size:14.5px;
+    line-height:1.6;
+    font-weight:600;
+    color:#7c5a86;
+  }
+  .r-grid{
+    width:100%;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:11px;
+    margin-top:20px;
+  }
+  .r-cell{
+    padding:15px 14px;
+    border-radius:19px;
+    background:rgba(255,255,255,.72);
+    border:1px solid rgba(224,186,208,.58);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    transition:transform .3s cubic-bezier(.22,.68,.34,1), box-shadow .3s ease, border-color .3s ease;
+  }
+  .r-cell:hover{
+    transform:translateY(-4px);
+    border-color:rgba(216,146,186,.92);
+    box-shadow:0 16px 30px rgba(206,148,184,.24), 0 0 18px rgba(240,170,210,.30);
+  }
+  .r-cell h4{
+    font-size:11.5px;
+    font-weight:700;
+    letter-spacing:.1em;
+    color:#b887a7;
+    margin-bottom:7px;
+  }
+  .r-cell p{font-size:13px;line-height:1.65;color:#5d4b58}
+
+  .r-block{
+    width:100%;
+    margin-top:20px;
+    padding:20px 18px;
+    border-radius:22px;
+    background:rgba(255,255,255,.66);
+    border:1px solid rgba(224,186,208,.5);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+  }
+  .r-desc{font-size:13.6px;line-height:1.95;color:#5e4b59;letter-spacing:.015em}
+  .r-keywords{
+    display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+    margin-top:18px;
+    width:100%;
+  }
+  .kw{
+    padding:6px 13px;
+    border-radius:999px;
+    font-size:12px;
+    color:#a2668d;
+    background:linear-gradient(120deg,rgba(255,238,245,.95),rgba(243,235,253,.95));
+    border:1px solid rgba(226,183,207,.6);
+  }
+  .r-advice{
+    width:100%;
+    margin-top:18px;
+    padding:17px 18px;
+    border-radius:20px;
+    background:linear-gradient(120deg,rgba(255,236,244,.9),rgba(240,232,253,.9));
+    border:1px dashed rgba(214,160,192,.65);
+  }
+  .advice-label{
+    display:inline-block;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.14em;
+    color:#c07a9c;
+    margin-bottom:7px;
+  }
+  .r-advice p{font-size:13px;line-height:1.8;color:#6b5062}
+
+  .btn-share{
+    position:relative;
+    width:100%;
+    margin-top:24px;
+    padding:15px 0;
+    border:none;
+    border-radius:999px;
+    font-family:inherit;
+    font-size:15.5px;
+    font-weight:700;
+    letter-spacing:.05em;
+    color:#8f5f86;
+    cursor:pointer;
+    background:rgba(255,255,255,.86);
+    border:1px solid rgba(219,175,204,.8);
+    box-shadow:0 12px 26px rgba(200,150,185,.22);
+    transition:transform .25s, box-shadow .25s, background .25s;
+    overflow:hidden;
+  }
+  .btn-share::after{
+    content:"✨";
+    position:absolute;
+    right:16px;top:50%;
+    transform:translateY(-50%) scale(.7);
+    opacity:.45;
+    transition:transform .3s ease, opacity .3s ease, filter .3s ease;
+  }
+  .btn-share:hover{
+    background:#fff;
+    transform:translateY(-2px);
+    box-shadow:0 16px 32px rgba(200,150,185,.3), 0 0 20px rgba(244,180,215,.5);
+  }
+  .btn-share:hover::after{
+    opacity:1;
+    transform:translateY(-50%) scale(1.15) rotate(12deg);
+    filter:drop-shadow(0 0 6px rgba(255,180,215,.9));
+  }
+  .btn-share:active{transform:scale(.98)}
+
+  .disclaimer{
+    position:fixed;
+    left:0;right:0;bottom:0;
+    z-index:5;
+    padding:14px 24px calc(14px + env(safe-area-inset-bottom));
+    text-align:center;
+    font-size:11px;
+    letter-spacing:.02em;
+    color:rgba(120,98,116,.7);
+    background:linear-gradient(to top,rgba(251,243,248,.96) 55%,rgba(251,243,248,0));
+    pointer-events:none;
+  }
+
+  /* 结果页子元素入场 */
+  #pageResult.active .result > *{animation:fadeUp .65s cubic-bezier(.22,.68,.34,1) backwards}
+  #pageResult.active .result > *:nth-child(1){animation-delay:.02s}
+  #pageResult.active .result > *:nth-child(2){animation-delay:.1s}
+  #pageResult.active .result > *:nth-child(3){animation-delay:.17s}
+  #pageResult.active .result > *:nth-child(4){animation-delay:.24s}
+  #pageResult.active .result > *:nth-child(5){animation-delay:.3s}
+  #pageResult.active .result > *:nth-child(6){animation-delay:.36s}
+  #pageResult.active .result > *:nth-child(7){animation-delay:.42s}
+  #pageResult.active .result > *:nth-child(8){animation-delay:.48s}
+  #pageResult.active .result > *:nth-child(9){animation-delay:.54s}
+
+  /* ---------- Toast ---------- */
+  .toast{
+    position:fixed;
+    left:50%;bottom:86px;
+    transform:translate(-50%,14px);
+    padding:11px 22px;
+    border-radius:999px;
+    font-size:13px;
+    color:#7b5570;
+    background:rgba(255,255,255,.94);
+    border:1px solid rgba(222,182,207,.75);
+    box-shadow:0 12px 30px rgba(190,140,175,.28);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .3s ease, transform .3s ease;
+    z-index:20;
+    white-space:nowrap;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:360px){
+    .home-title{font-size:23px}
+    .r-title{font-size:24px}
+    .r-cell p{font-size:12.4px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important}
+  }
+</style>
+</head>
+<body>
+
+<main class="app">
+
+  <!-- ========== 首页 ========== -->
+  <section class="page active" id="pageHome">
+    <div class="home-decor" id="homeDecor"></div>
+    <div class="home">
+      <div class="home-card">
+        <div class="mail-wrap"><div class="mail">💌</div></div>
+        <h1 class="home-title fade-up d1">测一测｜你心里的那个他，<br>到底喜不喜欢你</h1>
+        <p class="home-sub fade-up d2">别再独自反复猜测，细节会告诉你他真实的心意</p>
+        <div class="tags fade-up d3">
+          <span class="tag">暗恋测试</span>
+          <span class="tag">猜他心思</span>
+          <span class="tag">双向奔赴</span>
+          <span class="tag">好感检测</span>
+          <span class="tag">心意树洞</span>
+        </div>
+        <button class="btn-primary fade-up d4" id="btnStart" type="button">开始测试</button>
+        <p class="home-note fade-up d5">趣味娱乐测试，仅供参考，不代表对方真实想法</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 答题页 ========== -->
+  <section class="page" id="pageQuiz">
+    <div class="quiz">
+      <div class="quiz-head">
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="quiz-meta">
+          <span id="qIndexText">第 1 / 15 题</span>
+          <span id="qPercentText">7%</span>
+        </div>
+      </div>
+      <div class="q-card" id="qCard">
+        <h2 class="q-title" id="qTitle"></h2>
+        <div class="options" id="options"></div>
+      </div>
+      <div class="quiz-actions">
+        <button class="btn-ghost" id="btnBack" type="button">返回上一题</button>
+        <button class="btn-primary" id="btnNext" type="button" disabled>下一题</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 结果页 ========== -->
+  <section class="page" id="pageResult">
+    <div class="result-decor" id="resultDecor"></div>
+    <div class="result">
+
+      <div class="r-avatar-wrap"><div class="r-avatar" id="rEmoji">🌷</div></div>
+
+      <h2 class="r-title" id="rTitle">结果</h2>
+      <p class="r-sub" id="rSub"></p>
+
+      <div class="score-card">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+              <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f09ab8" />
+                <stop offset="100%" stop-color="#a78bdd" />
+              </linearGradient>
+            </defs>
+            <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+            <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="ring-center"><span id="scoreNum">0</span><em>分</em></div>
+        </div>
+        <div class="score-info">
+          <p class="score-label">心 意 指 数</p>
+          <p class="score-tier" id="rTier"></p>
+        </div>
+      </div>
+
+      <div class="r-grid">
+        <div class="r-cell"><h4>心意判定</h4><p id="rJudge"></p></div>
+        <div class="r-cell"><h4>相处状态</h4><p id="rState"></p></div>
+        <div class="r-cell"><h4>风险提醒</h4><p id="rRisk"></p></div>
+        <div class="r-cell"><h4>适合怎么做</h4><p id="rHow"></p></div>
+      </div>
+
+      <div class="r-block"><p class="r-desc" id="rDesc"></p></div>
+
+      <div class="r-keywords" id="rKeywords"></div>
+
+      <div class="r-advice">
+        <span class="advice-label">小 建 议</span>
+        <p id="rAdvice"></p>
+      </div>
+
+      <button class="btn-share" id="btnShare" type="button">分享我的结果</button>
+    </div>
+    <p class="disclaimer">全部内容仅为趣味脑洞，不能作为情感判断依据</p>
+  </section>
+
+</main>
+
+<div class="toast" id="toast">已复制分享文案</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============ 题目数据（1~5 分） ============ */
+  var QUESTIONS = [
+    {
+      q: '你主动发消息找他的时候，他通常？',
+      options: [
+        '经常不回复，隔很久随便敷衍一句',
+        '回复简短，嗯哦之类，不会往下聊',
+        '会认真回消息，但几乎不主动开启新话题',
+        '看到消息就回，能顺着你的话题聊下去',
+        '回复很快，主动反问你、分享琐事，接住你的情绪'
+      ]
+    },
+    {
+      q: '碰面的时候，他看向你的眼神是？',
+      options: [
+        '刻意避开你的视线，尽量不和你对视',
+        '眼神平淡，看你和看路人没有区别',
+        '偶尔会扫到你，对视后快速移开',
+        '愿意和你对视，带着一点腼腆的感觉',
+        '会悄悄留意你，对视时带着笑意，舍不得移开'
+      ]
+    },
+    {
+      q: '会不会主动来找你、主动分享东西给你？',
+      options: [
+        '从来不会主动出现，你不找他就消失',
+        '几乎不主动，所有互动都要由你发起',
+        '偶尔你提起，他才会跟你多说几句',
+        '想到好玩的、有趣的会发给你，偶尔主动找你',
+        '经常主动找你聊天，还会主动约你单独见面'
+      ]
+    },
+    {
+      q: '当你难过、情绪低落跟他倾诉时？',
+      options: [
+        '无视你的情绪，甚至会觉得你有点矫情',
+        '简单客套安慰一句，很快转移话题',
+        '会耐心听，但不会深入共情你的情绪',
+        '心疼你的状态，愿意花时间安抚你',
+        '认真接住你的委屈，主动关心、想办法哄你'
+      ]
+    },
+    {
+      q: '他能不能记住你随口说的小事、喜好？',
+      options: [
+        '完全不在意，从来记不住你的信息',
+        '转头就忘，再提起他完全没印象',
+        '你反复说几次，他才有一点点印象',
+        '大部分重要的喜好他都记得住',
+        '牢牢记住你的偏爱、忌讳，会放在心上'
+      ]
+    },
+    {
+      q: '一群人聚会的时候，他对你的态度？',
+      options: [
+        '刻意远离你，优先和别人凑在一起',
+        '跟着大家热闹，对你没有任何特殊对待',
+        '有空的时候会和你简单聊两句',
+        '目光会不自觉落在你身上，愿意跟你搭话',
+        '下意识偏向你，优先照顾你的感受'
+      ]
+    },
+    {
+      q: '他会不会随手给你发日常碎片？风景、美食、小事？',
+      options: [
+        '从不和你分享自己的生活，对你很封闭',
+        '只有你主动问，才简单说自己在干嘛',
+        '很少分享，只有特别有意思的才会提一句',
+        '刷到有意思的内容会转发给你',
+        '习惯随手分享日常，什么细碎小事都想告诉你'
+      ]
+    },
+    {
+      q: '你开玩笑试探和感情、暧昧相关的话题时？',
+      options: [
+        '直接冷淡制止，快速把话题掐断',
+        '打哈哈绕开，坚决不接感情话题',
+        '温和回避，浅浅带过，不深入聊',
+        '不回避，腼腆地顺着你的话回应',
+        '主动接住你的试探，甚至反过来撩你'
+      ]
+    },
+    {
+      q: '如果你和别的异性走得比较近，他的反应？',
+      options: [
+        '完全无所谓，你的社交和他无关',
+        '没什么波澜，一点都不好奇',
+        '隐约留意，但不会表现出来',
+        '会悄悄打听，有一点点介意',
+        '明显吃醋，会用方式表达不安'
+      ]
+    },
+    {
+      q: '答应过你的事情，兑现情况？',
+      options: [
+        '随口承诺，转头就忘，不会解释',
+        '经常忘记，你不提他就不会想起',
+        '一部分能做到，忘了也不会主动补偿',
+        '大部分说到做到，忘记了会主动弥补',
+        '尽力兑现承诺，做不到会提前跟你解释'
+      ]
+    },
+    {
+      q: '只有你们两个人独处的时候，氛围？',
+      options: [
+        '尴尬压抑，他总想早点结束见面',
+        '平平淡淡，经常冷场，不知道说什么',
+        '像普通朋友，温和自然，舒服但不心动',
+        '轻松松弛，慢慢会有一点点暧昧感',
+        '氛围感很甜，两个人都舍不得结束独处'
+      ]
+    },
+    {
+      q: '在他很忙的时候，你找他？',
+      options: [
+        '永远很忙，你永远排在最后面',
+        '忙起来直接消失，不会跟你说明',
+        '有空才回你，忙的时候不会交代去向',
+        '会跟你说现在在忙，有空再来找你',
+        '再忙也会抽空给你一点回应，不让你胡思乱想'
+      ]
+    },
+    {
+      q: '他对你，有没有别人没有的专属小温柔？',
+      options: [
+        '对你比对其他人更冷淡客气',
+        '一视同仁，对所有人都是一样礼貌',
+        '偶尔会多照顾你一点点，并不明显',
+        '能感受到他对你比对别人温柔一点',
+        '偏爱很明显，这份温柔只留给你'
+      ]
+    },
+    {
+      q: '和他聊感情相关话题的时候？',
+      options: [
+        '很反感，立刻结束这个话题',
+        '不想深入，简单应付一下就跳过',
+        '可以聊，但保持客观，不聊自己心意',
+        '不排斥，会顺势问问你的感情状态',
+        '主动试探，想知道你是不是单身、喜欢什么类型'
+      ]
+    },
+    {
+      q: '长久相处下来，你大部分时候的感受是？',
+      options: [
+        '不停内耗，一直怀疑自己是一厢情愿',
+        '平平无奇，没有心动，只有客气',
+        '偶尔有点期待，但大多时候很平静',
+        '时而心动时而纠结，猜不透他',
+        '常常感受到他的在意，安心又甜蜜'
+      ]
+    }
+  ];
+
+  /* ============ 8 档结果 ============ */
+  var RESULTS = {
+    D1: {
+      name: '他基本不在意你，不必继续内耗',
+      emoji: '🪐',
+      title: '单向独角戏',
+      subtitle: '你的心意，他没有接住',
+      judge: '对你几乎没有心动，你的喜欢只有自己知道',
+      state: '被动、疏离，他不会主动向你靠近',
+      risk: '不要持续自我感动，反复给他找冷淡的借口',
+      how: '慢慢收回热情，把注意力放回自己身上',
+      desc: '你所有小心翼翼的试探、反复编辑的消息、盯着对话框的期待，都只是你一个人的独角戏。你总是帮他找理由：他只是慢热、他不擅长聊天、他太忙了。但真相很直白，如果一个人在意你，不会一直让你独自悬在原地。他的冷淡不是性格问题，只是对象不是你。继续投入只会不断消耗你的情绪，让你越来越自卑敏感。',
+      keywords: ['清醒止损', '停止脑补', '收回偏爱', '好好爱自己'],
+      suggestion: '不用强迫自己立刻放下，但不要再主动奔赴一份没有回应的期待。'
+    },
+    D2: {
+      name: '没有心动，你只是普通熟人',
+      emoji: '☁️',
+      title: '普通交集',
+      subtitle: '你们仅仅只是认识而已',
+      judge: '只把你当成一个认识的人，不存在心动信号',
+      state: '礼貌客气，维持最低限度的体面',
+      risk: '不要把对方基础的礼貌当成好感信号',
+      how: '放平期待，保持简单的距离',
+      desc: '他对你的友善，只是待人一贯的教养。他回复你、对你客气，不代表对你有别的想法。很多时候是你带着喜欢的滤镜，放大了每一句普通的问候。你们的交集很浅，他不会惦记你，不会好奇你的日常，更不会因为你产生情绪波动。你期待的暧昧，从来没有发生过。',
+      keywords: ['滤镜褪去', '礼貌≠喜欢', '降低期待', '保持距离'],
+      suggestion: '放下心动幻想，就把他当成一个普通熟人相处，反而轻松很多。'
+    },
+    D3: {
+      name: '礼貌友善，好感很淡，只当朋友',
+      emoji: '🍃',
+      title: '温和好友',
+      subtitle: '你是他舒服的朋友，仅此而已',
+      judge: '对你是友好的朋友之情，没有恋爱方向的心动',
+      state: '相处轻松，但边界清晰，不会越界',
+      risk: '容易混淆“聊得来”和“心动”，越陷越深',
+      how: '享受朋友之间的陪伴，不要奢求更进一步',
+      desc: '他觉得你很好，愿意和你聊天，对你友善包容。但这份好感停留在朋友区间。他愿意倾听你的心事，是因为他珍惜朋友，不是想要走向你。他不会吃醋、不会刻意制造见面、不会悄悄试探你的感情。很多朋友之间也会温柔体贴，别把这份友情错当成暗恋。',
+      keywords: ['挚友边界', '温柔友情', '分清界限', '不抱奢望'],
+      suggestion: '如果不想失去这个聊得来的人，就不要急着推进关系，顺其自然做朋友。'
+    },
+    D4: {
+      name: '对你有一点特别，处在观察阶段',
+      emoji: '🌷',
+      title: '初步留意',
+      subtitle: '你和别人相比，有一点点不一样',
+      judge: '对你存在微弱好奇，正在悄悄观察你',
+      state: '偶尔热情，大部分时间保持克制',
+      risk: '这份好奇很脆弱，很容易慢慢变淡',
+      how: '自然展示自己，不用刻意讨好',
+      desc: '他注意到你了。你在他心里，已经和普通路人区分开。他会下意识留意你的动态，对你比对别人多一点点耐心。但这份感觉还很轻，只是好奇，远远算不上喜欢。他还在观望，在判断你们合不合适。你的刻意讨好、过度热情，反而会让这份微弱的好感慢慢消散。',
+      keywords: ['初步好奇', '观望阶段', '适度松弛', '慢慢展示'],
+      suggestion: '不用急于证明自己，保持原本的样子，舒服相处就好。'
+    },
+    D5: {
+      name: '好感明显，暧昧慢慢在发酵',
+      emoji: '✨',
+      title: '暧昧升温',
+      subtitle: '心动正在悄悄发芽',
+      judge: '明确对你有好感，开始被你吸引',
+      state: '忽近忽远，带着拉扯感，暧昧感慢慢浮现',
+      risk: '暧昧期很容易患得患失，不要急于索要答案',
+      how: '保持节奏，慢慢拉近，享受当下拉扯感',
+      desc: '这就是大家说的暧昧阶段。他会期待你的消息，看到你会开心，愿意花时间陪你聊天，会不自觉对你温柔。但他还没有下定决心往前走，所以时而靠近，时而后退，才会让你反复猜来猜去。这份好感是真实的，只是还没有积攒到敢于表白的程度。',
+      keywords: ['暧昧拉扯', '心动萌芽', '双向试探', '节奏很重要'],
+      suggestion: '不用逼他给结果，慢慢相处，好感还有继续上涨的空间。'
+    },
+    D6: {
+      name: '心里有你，只差合适的时机靠近',
+      emoji: '💫',
+      title: '心有所属',
+      subtitle: '他心里装着你，只是还在等待时机',
+      judge: '确定对你动心，你是很特别的存在',
+      state: '下意识偏向你，很多细节藏着在意',
+      risk: '他可能害怕打破现状，不敢主动跨出那一步',
+      how: '可以释放一点点善意信号，给他一点勇气',
+      desc: '你的直觉没有骗你。那些主动分享、看向你的目光、愿意留给你的时间，全部都是藏不住的心动。他不是不喜欢你，反而很在意你。只是他顾虑很多，害怕贸然开口，毁掉现在舒服的相处模式。他一直在悄悄积攒勇气，等待一个合适的契机。很多时候，只差一点点助推。',
+      keywords: ['暗藏心动', '顾虑犹豫', '细节偏爱', '等待契机'],
+      suggestion: '适当给他一点正向反馈，让他知道，你不会拒绝他的靠近。'
+    },
+    D7: {
+      name: '很喜欢你，藏不住的偏爱',
+      emoji: '💌',
+      title: '满心欢喜',
+      subtitle: '他对你的喜欢，快要藏不住了',
+      judge: '非常喜欢你，你是他优先在意的人',
+      state: '偏爱很清晰，愿意主动为你花心思',
+      risk: '他会敏感，很在意你的态度，容易内耗',
+      how: '如果你也心动，可以大胆一点回应他',
+      desc: '他给你的偏爱，别人一眼就能察觉。他会惦记你的喜怒哀乐，会主动创造和你见面聊天的机会，会因为你和别人走近而不安。他已经陷进去了，只是还在斟酌怎么表达心意。他所有的小心翼翼，全部来源于对你沉甸甸的喜欢。只要你愿意接住，故事很快就会开启。',
+      keywords: ['满眼是你', '主动奔赴', '明显偏爱', '满心在意'],
+      suggestion: '如果你同样喜欢他，别一直让他一个人独自主动，给他回应。'
+    },
+    D8: {
+      name: '双向心动，你们早就互相惦记',
+      emoji: '💘',
+      title: '双向奔赴',
+      subtitle: '这是很难得的互相惦记',
+      judge: '双向心动，彼此都悄悄喜欢着对方',
+      state: '两个人互相牵挂，默契十足',
+      risk: '不要因为害羞、胆怯错过彼此',
+      how: '抓住机会，勇敢戳破这层窗户纸',
+      desc: '太幸运啦。你们不是单方面的暗恋，是双向的惦记。他在偷偷喜欢你的同时，你也在为他心动。你们会下意识留意彼此，默契满满，相处的时候轻松又甜蜜。很多信号你们双方都收到了，只是两个人都在等待对方先开口。再继续犹豫，很有可能白白错过本该属于你们的美好。',
+      keywords: ['双向心动', '灵魂默契', '互相惦记', '值得奔赴'],
+      suggestion: '不用一直僵持等待，主动一点，你们很快就能在一起。'
+    }
+  };
+
+  var TOTAL = QUESTIONS.length;
+  var answers = new Array(TOTAL).fill(0);
+  var current = 0;
+  var currentResult = null;
+
+  function $(id) { return document.getElementById(id); }
+
+  /* ============ 装饰 ============ */
+  function rand(min, max) { return Math.random() * (max - min) + min; }
+
+  function buildDecor(host, cfg) {
+    if (!host) return;
+    var items = [];
+    var i;
+    for (i = 0; i < cfg.sparkle; i++) items.push({ ch: '✨', cls: 'sparkle' });
+    for (i = 0; i < cfg.petal; i++) items.push({ ch: '🌸', cls: 'petal' });
+    for (i = 0; i < cfg.heart; i++) items.push({ ch: '💗', cls: 'heart' });
+
+    items.forEach(function (it) {
+      var el = document.createElement('span');
+      var inner = document.createElement('span');
+      el.className = 'deco ' + it.cls;
+      inner.className = 'deco-in';
+      inner.textContent = it.ch;
+      el.appendChild(inner);
+
+      el.style.left = rand(3, 93).toFixed(1) + '%';
+      el.style.top = rand(2, 95).toFixed(1) + '%';
+      el.style.fontSize = rand(10, 19).toFixed(0) + 'px';
+      inner.style.animationDelay = rand(0, 6).toFixed(2) + 's';
+      inner.style.animationDuration = rand(3.4, 7.2).toFixed(2) + 's';
+      inner.style.opacity = it.cls === 'heart' ? '.38' : (it.cls === 'petal' ? '.55' : '.72');
+
+      host.appendChild(el);
+    });
+  }
+
+  /* ============ 页面切换 ============ */
+  function showPage(id) {
+    var pages = document.querySelectorAll('.page');
+    for (var i = 0; i < pages.length; i++) pages[i].classList.remove('active');
+    $(id).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  /* ============ 答题流程 ============ */
+  function renderQuestion() {
+    var q = QUESTIONS[current];
+
+    $('qTitle').textContent = q.q;
+    $('qIndexText').textContent = '第 ' + (current + 1) + ' / ' + TOTAL + ' 题';
+
+    var pct = Math.round((current + 1) / TOTAL * 100);
+    $('progressFill').style.width = pct + '%';
+    $('qPercentText').textContent = pct + '%';
+
+    var host = $('options');
+    host.innerHTML = '';
+    q.options.forEach(function (text, idx) {
+      var value = idx + 1;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'option' + (answers[current] === value ? ' sel' : '');
+      var dot = document.createElement('span');
+      dot.className = 'dot';
+      var txt = document.createElement('span');
+      txt.className = 'opt-text';
+      txt.textContent = text;
+      btn.appendChild(dot);
+      btn.appendChild(txt);
+      btn.addEventListener('click', function () { selectOption(value); });
+      host.appendChild(btn);
+    });
+
+    $('btnBack').style.visibility = current === 0 ? 'hidden' : 'visible';
+    $('btnNext').textContent = current === TOTAL - 1 ? '查看结果' : '下一题';
+    $('btnNext').disabled = !answers[current];
+
+    var card = $('qCard');
+    card.classList.remove('swap');
+    void card.offsetWidth;
+    card.classList.add('swap');
+  }
+
+  function selectOption(value) {
+    answers[current] = value;
+    var opts = $('options').children;
+    for (var i = 0; i < opts.length; i++) {
+      opts[i].classList.toggle('sel', i + 1 === value);
+    }
+    $('btnNext').disabled = false;
+  }
+
+  function nextQuestion() {
+    if (!answers[current]) return;
+    if (current < TOTAL - 1) {
+      current += 1;
+      renderQuestion();
+    } else {
+      showResult();
+    }
+  }
+
+  function prevQuestion() {
+    if (current > 0) {
+      current -= 1;
+      renderQuestion();
+    }
+  }
+
+  /* ============ 分数换算 & 档位判断 ============ */
+  function calcTier(score) {
+    if (score >= 90 && score <= 100) return 'D8';
+    if (score >= 78) return 'D7';
+    if (score >= 65) return 'D6';
+    if (score >= 52) return 'D5';
+    if (score >= 39) return 'D4';
+    if (score >= 26) return 'D3';
+    if (score >= 13) return 'D2';
+    return 'D1';
+  }
+
+  function showResult() {
+    var raw = answers.reduce(function (a, b) { return a + b; }, 0);
+    var showScore = Math.round((raw - 15) / (75 - 15) * 100);
+    if (showScore < 0) showScore = 0;
+    if (showScore > 100) showScore = 100;
+
+    var tier = calcTier(showScore);
+    var r = RESULTS[tier];
+    currentResult = r;
+
+    $('rEmoji').textContent = r.emoji;
+    $('rTitle').textContent = r.title;
+    $('rSub').textContent = r.subtitle;
+    $('rTier').textContent = r.name;
+    $('rJudge').textContent = r.judge;
+    $('rState').textContent = r.state;
+    $('rRisk').textContent = r.risk;
+    $('rHow').textContent = r.how;
+    $('rDesc').textContent = r.desc;
+    $('rAdvice').textContent = r.suggestion;
+
+    var kw = $('rKeywords');
+    kw.innerHTML = '';
+    r.keywords.forEach(function (k) {
+      var span = document.createElement('span');
+      span.className = 'kw';
+      span.textContent = k;
+      kw.appendChild(span);
+    });
+
+    // 重置环形进度后重新播放
+    var ring = $('ringFg');
+    var C = 2 * Math.PI * 52;
+    ring.style.transition = 'none';
+    ring.style.strokeDashoffset = C;
+    void ring.getBoundingClientRect();
+    ring.style.transition = '';
+
+    showPage('pageResult');
+    animateScore(showScore);
+  }
+
+  function animateScore(target) {
+    var num = $('scoreNum');
+    var ring = $('ringFg');
+    var C = 2 * Math.PI * 52;
+
+    num.textContent = '0';
+    requestAnimationFrame(function () {
+      ring.style.strokeDashoffset = C * (1 - target / 100);
+    });
+
+    var start = performance.now();
+    var duration = 1100;
+
+    function step(now) {
+      var p = Math.min(1, (now - start) / duration);
+      var eased = 1 - Math.pow(1 - p, 3);
+      num.textContent = Math.round(target * eased);
+      if (p < 1) requestAnimationFrame(step);
+      else num.textContent = target;
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ============ 分享 ============ */
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 1900);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        toast('已复制分享文案');
+      }).catch(function () { legacyCopy(text); });
+    } else {
+      legacyCopy(text);
+    }
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      toast('已复制分享文案');
+    } catch (e) {
+      toast('复制失败，请手动截图分享');
+    }
+    document.body.removeChild(ta);
+  }
+
+  /* ============ 事件绑定 ============ */
+  $('btnStart').addEventListener('click', function () {
+    var home = $('pageHome');
+    home.classList.add('opening');
+    setTimeout(function () {
+      home.classList.remove('opening');
+      showPage('pageQuiz');
+      renderQuestion();
+    }, 420);
+  });
+
+  $('btnNext').addEventListener('click', nextQuestion);
+  $('btnBack').addEventListener('click', prevQuestion);
+
+  $('btnShare').addEventListener('click', function () {
+    if (!currentResult) return;
+    copyText('我测出他对我是【' + currentResult.name + '】，快来测测你心里的他喜不喜欢你！');
+  });
+
+  /* ============ 初始化 ============ */
+  buildDecor($('homeDecor'), { sparkle: 9, petal: 6, heart: 5 });
+  buildDecor($('resultDecor'), { sparkle: 4, petal: 3, heart: 2 });
+})();
+</script>
+</body>
+</html>
